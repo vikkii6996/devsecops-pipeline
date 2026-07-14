@@ -12,12 +12,10 @@ jobs:
     
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608
 
       - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.11'
+        uses: actions/setup-python@65d7f2d534ac1bc67fcd62888c5f4f3d2cb2b236
 
       - name: Install dependencies
         run: pip install -r requirements.txt
@@ -31,7 +29,7 @@ jobs:
         run: docker build -t devsecops-pipeline .
 
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@master
+        uses: aquasecurity/trivy-action@76b5fdd8b64550e5efcc1dc90cca57f47b6fc7e9
         with:
           image-ref: devsecops-pipeline
           format: table
