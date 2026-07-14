@@ -29,8 +29,6 @@ jobs:
         run: docker build -t devsecops-pipeline .
 
       - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@76b5fdd8b64550e5efcc1dc90cca57f47b6fc7e9
-        with:
-          image-ref: devsecops-pipeline
-          format: table
-          exit-code: '0'
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
+          trivy image --exit-code 0 --severity HIGH,CRITICAL devsecops-pipeline
