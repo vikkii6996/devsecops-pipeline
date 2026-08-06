@@ -1,0 +1,7 @@
+rules:
+  - id: no-print-statements
+    pattern: print(...)
+    message: "Print statement found — use proper logging instead. Remove before production."
+    languages:
+      - python
+    severity: WARNING
