@@ -27,6 +27,12 @@ jobs:
           pip install semgrep
           semgrep --config=auto . --error
 
+      - name: Dependency scan with Snyk
+        run: |
+          npm install -g snyk
+          snyk auth ${{ secrets.SNYK_TOKEN }}
+          snyk test --file=requirements.txt --severity-threshold=high || true
+
       - name: Build Docker image
         run: docker build -t devsecops-pipeline .
 

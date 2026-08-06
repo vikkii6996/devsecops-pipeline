@@ -1,0 +1,10 @@
+version: v1.25.0
+ignore:
+  CVE-2026-54369:
+    - '*':
+        reason: No remediation available - base image OS vulnerability in libacl1
+        expires: 2026-12-31T00:00:00.000Z
+  CVE-2026-54371:
+    - '*':
+        reason: No remediation available - base image OS vulnerability in libattr1
+        expires: 2026-12-31T00:00:00.000Z
