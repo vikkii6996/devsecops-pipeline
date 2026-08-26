@@ -64,6 +64,6 @@ jobs:
           docker tag devsecops-pipeline:latest vikkii6996/devsecops-pipeline:${{ github.sha }}
           echo "${{ secrets.DOCKER_PASSWORD }}" | docker login -u vikkii6996 --password-stdin
           docker push vikkii6996/devsecops-pipeline:${{ github.sha }}
-          echo "${{ secrets.COSIGN_PRIVATE_KEY }}" > /tmp/cosign.key
+          echo "${{ secrets.COSIGN_PRIVATE_KEY }}" | base64 -d > /tmp/cosign.key
           cosign sign --key /tmp/cosign.key vikkii6996/devsecops-pipeline:${{ github.sha }}
           rm /tmp/cosign.key
