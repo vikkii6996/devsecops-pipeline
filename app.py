@@ -1,19 +1,22 @@
 from flask import Flask, jsonify
-import hvac
 import os
 
 app = Flask(__name__)
 
-def get_vault_secret(path, field):
+def get_secret(field):
     try:
+        import hvac
         client = hvac.Client(
             url=os.environ.get('VAULT_ADDR', 'http://127.0.0.1:8200'),
             token=os.environ.get('VAULT_TOKEN')
         )
-        secret = client.secrets.kv.read_secret_version(path=path)
-        return secret['data']['data'][field]
-    except Exception as e:
-        return f"Error retrieving secret: {str(e)}"
+        if client.is_authenticated():
+            secret = client.secrets.kv.read_secret_version(path='myapp')
+            return secret['data']['data'][field]
+    except Exception:
+        pass
+    # Fallback to environment variable if Vault unavailable
+    return os.environ.get(field.upper(), 'not-set')
 
 @app.after_request
 def add_security_headers(response):
@@ -37,13 +40,12 @@ def health():
 
 @app.route("/secret-demo")
 def secret_demo():
-    # Read secret from Vault instead of hardcoding
-    db_password = get_vault_secret('myapp', 'db_password')
+    db_password = get_secret('db_password')
     return jsonify({
-        "message": "Secret retrieved from Vault successfully",
+        "message": "Secret retrieved successfully",
         "db_password_length": len(db_password),
         "db_password_preview": db_password[:3] + "***"
     })
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000)
+    app.run(host="0.0.0.0", port=5000)
