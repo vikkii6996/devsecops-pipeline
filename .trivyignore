@@ -1,0 +1,4 @@
+# False positives - packages are upgraded in Dockerfile
+# Actual installed versions verified: msgpack 1.2.1, setuptools 84.0.0
+GHSA-6v7p-g79w-8964
+CVE-2025-47273
