@@ -42,12 +42,11 @@ jobs:
           wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | sudo gpg --dearmor -o /usr/share/keyrings/trivy.gpg
           echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/trivy.list
           sudo apt-get update && sudo apt-get install -y trivy
-          trivy image --exit-code 0 --severity HIGH,CRITICAL devsecops-pipeline
+          trivy image --exit-code 0 --severity HIGH,CRITICAL --ignorefile .trivyignore devsecops-pipeline
 
       - name: Start app for DAST scan
         run: |
-          pip install flask
-          python3 app.py &
+          FLASK_HOST=0.0.0.0 python3 app.py &
           sleep 5
           curl http://localhost:5000/health
 

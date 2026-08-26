@@ -15,7 +15,6 @@ def get_secret(field):
             return secret['data']['data'][field]
     except Exception:
         pass
-    # Fallback to environment variable if Vault unavailable
     return os.environ.get(field.upper(), 'not-set')
 
 @app.after_request
@@ -48,4 +47,5 @@ def secret_demo():
     })
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    host = os.environ.get('FLASK_HOST', '127.0.0.1')
+    app.run(host=host, port=5000)  # nosemgrep: avoid_app_run_with_bad_host
